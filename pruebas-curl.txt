@@ -1,0 +1,192 @@
+RECETAS (S04)
+--------------
+
+Crear receta 1
+curl --location 'http://localhost:8081/recetas' \
+--header 'Content-Type: application/json' \
+--data '{
+  "nombre": "Guiso de lentejas",
+  "pesoRacion": 0.45,
+  "caloriasPorRacion": 650
+}'
+
+Crear receta 2
+curl --location 'http://localhost:8081/recetas' \
+--header 'Content-Type: application/json' \
+--data '{
+  "nombre": "Tarta de verduras",
+  "pesoRacion": 0.30,
+  "caloriasPorRacion": 450
+}'
+
+Listar todas las recetas
+curl --location 'http://localhost:8081/recetas'
+
+Obtener una receta por id (ejemplo: 2)
+curl --location 'http://localhost:8081/recetas/2'
+
+Actualizar una receta (ejemplo: 2)
+curl --location --request PUT 'http://localhost:8081/recetas/2' \
+--header 'Content-Type: application/json' \
+--data '{
+  "nombre": "Guiso de lentejas actualizada",
+  "pesoRacion": 0.50,
+  "caloriasPorRacion": 700
+}'
+
+Eliminar una receta (ejemplo: 3)
+curl --location --request DELETE 'http://localhost:8081/recetas/3'
+
+
+
+ASISTIDOS (S01)
+----------------
+
+Crear asistido 1
+curl --location 'http://localhost:8081/asistidos' \
+--header 'Content-Type: application/json' \
+--data '{
+  "dni": "30123456",
+  "nombreCompleto": "Juan Perez",
+  "domicilio": "San Martín 123",
+  "fechaNacimiento": "1990-05-10",
+  "edad": 34,
+  "idCiudad": 1
+}'
+
+Crear asistido 2
+curl --location 'http://localhost:8081/asistidos' \
+--header 'Content-Type: application/json' \
+--data '{
+  "dni": "28999888",
+  "nombreCompleto": "Maria Gomez",
+  "domicilio": "Belgrano 456",
+  "fechaNacimiento": "1985-08-20",
+  "edad": 39,
+  "idCiudad": 1
+}'
+
+Listar todos los asistidos
+curl --location 'http://localhost:8081/asistidos'
+
+Obtener un asistido por id (ejemplo: 1)
+curl --location 'http://localhost:8081/asistidos/1'
+
+Actualizar un asistido (ejemplo: 1)
+curl --location --request PUT 'http://localhost:8081/asistidos/1' \
+--header 'Content-Type: application/json' \
+--data '{
+  "dni": "30123456",
+  "nombreCompleto": "Juan Perez Actualizado",
+  "domicilio": "San Martín 999",
+  "fechaNacimiento": "1990-05-10",
+  "edad": 35,
+  "idCiudad": 1
+}'
+
+Eliminar un asistido (ejemplo: 2)
+curl --location --request DELETE 'http://localhost:8081/asistidos/2'
+
+
+
+RACIONES (S02)
+---------------
+
+Crear ración 1 (coincide con el dump: recetaId = 1, stock 100)
+curl --location 'http://localhost:8081/raciones' \
+--header 'Content-Type: application/json' \
+--data '{
+  "stockPreparado": 100,
+  "stockRestante": 999,
+  "recetaId": 1,
+  "fechaPreparacion": "2025-11-01",
+  "fechaVencimiento": "2025-11-10"
+}'
+
+Crear ración 2 (recetaId = 1, misma fecha)
+curl --location 'http://localhost:8081/raciones' \
+--header 'Content-Type: application/json' \
+--data '{
+  "stockPreparado": 100,
+  "stockRestante": 999,
+  "recetaId": 1,
+  "fechaPreparacion": "2025-11-01",
+  "fechaVencimiento": "2025-11-10"
+}'
+
+Crear ración 3 (recetaId = 2)
+curl --location 'http://localhost:8081/raciones' \
+--header 'Content-Type: application/json' \
+--data '{
+  "stockPreparado": 50,
+  "stockRestante": 999,
+  "recetaId": 2,
+  "fechaPreparacion": "2025-11-02",
+  "fechaVencimiento": "2025-11-12"
+}'
+
+Listar todas las raciones
+curl --location 'http://localhost:8081/raciones'
+
+Obtener una ración por id (ejemplo: 1)
+curl --location 'http://localhost:8081/raciones/1'
+
+Actualizar una ración (ejemplo: 1)
+curl --location --request PUT 'http://localhost:8081/raciones/1' \
+--header 'Content-Type: application/json' \
+--data '{
+  "stockPreparado": 120,
+  "stockRestante": 0,
+  "recetaId": 1,
+  "fechaPreparacion": "2025-11-01",
+  "fechaVencimiento": "2025-11-15"
+}'
+
+Eliminar una ración (ejemplo: 3)
+curl --location --request DELETE 'http://localhost:8081/raciones/3'
+
+
+
+ASISTENCIAS (S03)
+------------------
+
+Crear asistencia 1 (asistido 1, ración 1, 2025-11-05)
+curl --location 'http://localhost:8081/asistencias' \
+--header 'Content-Type: application/json' \
+--data '{
+  "idAsistido": 1,
+  "idRacion": 1,
+  "fechaEntrega": "2025-11-05"
+}'
+
+Crear asistencia 2 (otra vez asistido 1, ración 1, 2025-11-05)
+curl --location 'http://localhost:8081/asistencias' \
+--header 'Content-Type: application/json' \
+--data '{
+  "idAsistido": 1,
+  "idRacion": 1,
+  "fechaEntrega": "2025-11-05"
+}'
+
+Crear asistencia 3 (asistido 2, ración 2, 2025-11-06)
+curl --location 'http://localhost:8081/asistencias' \
+--header 'Content-Type: application/json' \
+--data '{
+  "idAsistido": 2,
+  "idRacion": 2,
+  "fechaEntrega": "2025-11-06"
+}'
+
+Listar todas las asistencias
+curl --location 'http://localhost:8081/asistencias'
+
+Obtener una asistencia por id (ejemplo: 1)
+curl --location 'http://localhost:8081/asistencias/1'
+
+Actualizar solo la fecha de entrega (ejemplo: 1)
+curl --location --request PUT 'http://localhost:8081/asistencias/1/fecha-entrega' \
+--header 'Content-Type: application/json' \
+--data '"2025-11-07"'
+
+Eliminar una asistencia (ejemplo: 3)
+curl --location --request DELETE 'http://localhost:8081/asistencias/3'
